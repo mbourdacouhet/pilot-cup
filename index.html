@@ -1,41 +1,59 @@
 <!DOCTYPE html>
 <html lang="fr"><head><meta charset="utf-8"><title>Pilot Cup – Trophée Pascal Dal Ferro</title>
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="Pilot Cup, trophée Pascal Dal Ferro : EasyDriver contre SOP’s. Classement, équipes et matchs en direct.">
+<meta name="description" content="Pilot Cup, trophée Pascal Dal Ferro : EasyDriver contre SOP’s. Programme, règlement, équipes et résultats en direct.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#f5f3ec;--card:#fff;--tx:#1b2a21;--mu:#69756d;--bd:#dcd7c8;--red:#c0392b;--blue:#2456a6;--gr:#1f5c3a}
-@media(prefers-color-scheme:dark){:root{--bg:#111a14;--card:#1a251e;--tx:#eef2ee;--mu:#9aa89e;--bd:#2d3c32;--red:#e5604f;--blue:#6b9be8;--gr:#5cc08a}}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.45 system-ui,-apple-system,Segoe UI,sans-serif}
-header{background:linear-gradient(90deg,var(--red),var(--gr) 50%,var(--blue));color:#fff;padding:26px 16px;text-align:center}
-header h1{margin:0;font-size:26px}header p{margin:6px 0 0;opacity:.92}
-nav{display:flex;justify-content:center;gap:4px;background:var(--card);border-bottom:1px solid var(--bd);position:sticky;top:0}
-nav button{flex:1;max-width:200px;padding:13px 8px;border:0;background:none;color:var(--mu);font:inherit;font-weight:600;border-bottom:3px solid transparent;cursor:pointer}
-nav button.on{color:var(--tx);border-color:var(--gr)}
-main{max-width:760px;margin:0 auto;padding:16px}
-.card{background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:14px;margin-bottom:14px}
-h2{margin:0 0 10px;font-size:18px}
-.score{display:flex;justify-content:center;align-items:center;gap:22px;font-size:54px;font-weight:800;text-align:center}
-.score small{display:block;font-size:14px;font-weight:600}
-.R{color:var(--red)}.B{color:var(--blue)}.mu{color:var(--mu);font-size:13px}
-.row{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:8px 0;border-bottom:1px solid var(--bd)}
-.row:last-child{border:0}.pts{font-weight:800;white-space:nowrap}
-.cols{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-@media(max-width:560px){.cols{grid-template-columns:1fr}}
-.chips{display:flex;gap:4px;margin-top:3px}
-.chip{font-size:11px;padding:1px 7px;border-radius:9px;background:var(--bd);color:var(--mu)}
-.chip.R{background:var(--red);color:#fff}.chip.B{background:var(--blue);color:#fff}.chip.H{background:var(--mu);color:#fff}
-#err{color:var(--red);padding:10px}footer{text-align:center;padding:18px;color:var(--mu);font-size:13px}
+:root{--bg:#0d1b2a;--bg2:#13263a;--card:#162b42;--tx:#f3eee2;--mu:#a9b4c0;--gold:#c9a85c;--bd:#2a4260;--red:#e0584a;--blue:#5f93e6}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.6 Inter,system-ui,sans-serif}
+.serif,h1,h2,.num{font-family:"Cormorant Garamond",Georgia,serif}
+header{text-align:center;padding:44px 18px 30px;background:radial-gradient(ellipse at top,var(--bg2),var(--bg))}
+.kicker{letter-spacing:.35em;text-transform:uppercase;font-size:12px;color:var(--gold)}
+h1{margin:10px 0 4px;font-size:46px;line-height:1.05;font-weight:700;letter-spacing:.02em}
+.sub{color:var(--mu);font-style:italic;font-family:"Cormorant Garamond",Georgia,serif;font-size:20px}
+.rule{width:80px;height:2px;background:var(--gold);margin:18px auto 0}
+nav{display:flex;justify-content:center;overflow-x:auto;background:var(--bg);border-top:1px solid var(--bd);border-bottom:1px solid var(--bd);position:sticky;top:0;z-index:5}
+nav button{padding:14px 16px;border:0;background:none;color:var(--mu);font:500 13px Inter,sans-serif;letter-spacing:.15em;text-transform:uppercase;border-bottom:2px solid transparent;cursor:pointer;white-space:nowrap}
+nav button.on{color:var(--gold);border-color:var(--gold)}
+main{max-width:780px;margin:0 auto;padding:26px 16px}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:4px;padding:20px;margin-bottom:18px}
+h2{margin:0 0 14px;font-size:28px;font-weight:600;color:var(--gold)}
+h3{margin:18px 0 6px;font-size:13px;letter-spacing:.15em;text-transform:uppercase;color:var(--gold);font-weight:600}
+.mu{color:var(--mu);font-size:14px}.R{color:var(--red)}.B{color:var(--blue)}
+.hero{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;text-align:center;gap:10px}
+.hero .num{font-size:92px;line-height:1;font-weight:700}.hero .t{letter-spacing:.2em;text-transform:uppercase;font-size:12px;margin-top:4px}
+.hero .vs{color:var(--gold);font-size:28px;font-family:"Cormorant Garamond",serif}
+.cd{display:flex;justify-content:center;gap:10px;margin-top:6px}.cd div{min-width:68px;padding:10px 6px;border:1px solid var(--bd);text-align:center}
+.cd b{display:block;font:700 34px "Cormorant Garamond",serif;color:var(--gold)}.cd span{font-size:11px;letter-spacing:.15em;text-transform:uppercase;color:var(--mu)}
+.row{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:11px 0;border-bottom:1px solid var(--bd)}.row:last-child{border:0}
+.pts{font:700 24px "Cormorant Garamond",serif;white-space:nowrap}
+.chips{display:flex;gap:5px;margin-top:4px;flex-wrap:wrap}.chip{font-size:11px;padding:1px 8px;border:1px solid var(--bd);color:var(--mu)}
+.chip.R{background:var(--red);border-color:var(--red);color:#fff}.chip.B{background:var(--blue);border-color:var(--blue);color:#fff}.chip.H{background:var(--mu);color:var(--bg)}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:16px}@media(max-width:560px){.cols{grid-template-columns:1fr}.hero .num{font-size:64px}h1{font-size:36px}}
+ul{padding-left:20px;margin:6px 0}li{margin:4px 0}
+#err{color:var(--red)}footer{text-align:center;padding:26px;color:var(--mu);font-size:12px;letter-spacing:.1em}
 </style></head><body>
-<header><h1>🏆 Pilot Cup</h1><p>Trophée Pascal Dal Ferro · EasyDriver 🔴 vs SOP’s 🔵</p></header>
+<header><div class="kicker">Trophée Pascal Dal Ferro</div><h1>Pilot Cup</h1><div class="sub">EasyDriver contre SOP’s</div><div class="rule"></div></header>
 <nav id="nav"></nav><main id="app"><p class="mu">Chargement…</p></main>
 <footer id="upd"></footer>
 <script>
-// === À REMPLIR : liens CSV des deux feuilles publiées sur le web (voir le guide) ===
-const J1_URL = "https://docs.google.com/spreadsheets/d/e/2PACX-1vRs9X2QlW1zNMcU5FGBC7mQspEkslPyXZ3xDn0pA6TuQAPIAz0nVoODY62A74ztpzRnFcnQwWEQ5-q3/pub?gid=1445840787&single=true&output=csv";
-const J2_URL = "https://docs.google.com/spreadsheets/d/e/2PACX-1vRs9X2QlW1zNMcU5FGBC7mQspEkslPyXZ3xDn0pA6TuQAPIAz0nVoODY62A74ztpzRnFcnQwWEQ5-q3/pub?gid=288289882&single=true&output=csv";
-// ====================================================================================
-const TABS=[["cl","Classement"],["j1","Jour 1"],["j2","Jour 2"],["eq","Équipes"]];
-let tab="cl",D={j1:[],j2:[],teams:{R:[],B:[]}};
+// === À REMPLIR ===
+const J1_URL="https://docs.google.com/spreadsheets/d/e/2PACX-1vRs9X2QlW1zNMcU5FGBC7mQspEkslPyXZ3xDn0pA6TuQAPIAz0nVoODY62A74ztpzRnFcnQwWEQ5-q3/pub?gid=1445840787&single=true&output=csv";
+const J2_URL="https://docs.google.com/spreadsheets/d/e/2PACX-1vRs9X2QlW1zNMcU5FGBC7mQspEkslPyXZ3xDn0pA6TuQAPIAz0nVoODY62A74ztpzRnFcnQwWEQ5-q3/pub?gid=288289882&single=true&output=csv";
+const EVENT={
+ date:"2027-09-28T11:30:00", // ex : "2027-06-12T08:00:00" (début du jour 1). Laissez vide si inconnue.
+ lieu:"Golf d’Albi",
+ j1:"28 septembre 2027",
+ j2:"29 septembre 2027",
+ j1i:["Premier départ : 11 h 30","Panier repas à récupérer au départ","Dîner à 20 h 30 (lieu à confirmer)"],
+ j2i:["Déjeuner au golf","Remise des prix « Give and take »"],
+ infos:["Les horaires de départ détaillés seront communiqués par l’organisation."]
+};
+// ==================
+const TABS=[["ac","Accueil"],["mt","Matchs"],["eq","Équipes"],["pg","Programme"],["rg","Règlement"]];
+let tab="ac",D={j1:[],j2:[],teams:{R:[],B:[]}};
 const esc=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 function csv(t){const r=[];let row=[],f="",q=false;for(let i=0;i<t.length;i++){const c=t[i];
  if(q){if(c=='"'){if(t[i+1]=='"'){f+='"';i++}else q=false}else f+=c}
@@ -49,27 +67,44 @@ async function load(){
  try{
   const [a,b]=await Promise.all([J1_URL,J2_URL].map(u=>fetch(u,{cache:"no-store"}).then(r=>{if(!r.ok)throw 0;return r.text()})));
   const j1=csv(a),j2=csv(b);
-  D.j1=j1.filter(r=>/^\d+$/.test((r[0]||"").trim())).map(r=>({n:r[0],red:nm(r[1],r[2]),blue:nm(r[3],r[4]),res:[r[17],r[18],r[19]].map(norm)}));
-  D.j2=j2.filter(r=>/^\d+$/.test((r[0]||"").trim())).map(r=>({n:r[0],red:nm(r[1]),blue:nm(r[2]),ir:r[3],ib:r[4],res:[norm(r[16])]}));
+  D.j1=j1.filter(r=>/^\d+$/.test((r[0]||"").trim())).map(r=>({red:nm(r[1],r[2]),blue:nm(r[3],r[4]),res:[r[17],r[18],r[19]].map(norm)}));
+  D.j2=j2.filter(r=>/^\d+$/.test((r[0]||"").trim())).map(r=>({red:nm(r[1]),blue:nm(r[2]),res:[norm(r[16])]}));
   const t=(rows,c)=>rows.filter(r=>(r[c]||"").trim()).map(r=>({n:(r[c]+" "+(r[c+1]||"")).trim(),i:r[c+2]}));
   D.teams={R:t(j2,8),B:t(j2,12)};
-  document.getElementById("upd").textContent="Mis à jour à "+new Date().toLocaleTimeString("fr-FR",{hour:"2-digit",minute:"2-digit"})+" · actualisation automatique";
- }catch(e){document.getElementById("app").innerHTML='<p id="err">Impossible de charger les données. Vérifiez que les feuilles sont publiées sur le web.</p>';return false}
+  document.getElementById("upd").textContent="MIS À JOUR À "+new Date().toLocaleTimeString("fr-FR",{hour:"2-digit",minute:"2-digit"});
+ }catch(e){document.getElementById("app").innerHTML='<p id="err">Données momentanément indisponibles.</p>';return false}
  return true}
 const total=m=>m.res.reduce((s,r)=>{const p=pts(r);return[s[0]+p[0],s[1]+p[1]]},[0,0]);
-const chips=m=>m.res.map((r,i)=>`<span class="chip ${r}">${m.res.length>1?["Aller","Retour","Total"][i]+" ":""}${r==="R"?"🔴":r==="B"?"🔵":r==="H"?"=":"–"}</span>`).join("");
-const matchRow=m=>{const p=total(m);return `<div class="row"><div><span class="R">${esc(m.red)}</span> <span class="mu">vs</span> <span class="B">${esc(m.blue)}</span><div class="chips">${chips(m)}</div></div><div class="pts"><span class="R">${p[0]}</span> – <span class="B">${p[1]}</span></div></div>`};
-function view(){
- const all=[...D.j1,...D.j2];let r=0,b=0;all.forEach(m=>{const p=total(m);r+=p[0];b+=p[1]});
- if(tab==="cl"){const s=m=>D[m].reduce((x,y)=>{const p=total(y);return[x[0]+p[0],x[1]+p[1]]},[0,0]),a=s("j1"),c=s("j2");
-  return `<div class="card"><div class="score"><div class="R">${r}<small>EasyDriver</small></div><div class="mu">–</div><div class="B">${b}<small>SOP’s</small></div></div></div>
-  <div class="card"><h2>Détail</h2><div class="row"><span>Jour 1 · Shamble</span><span class="pts"><span class="R">${a[0]}</span> – <span class="B">${a[1]}</span></span></div><div class="row"><span>Jour 2 · Simples</span><span class="pts"><span class="R">${c[0]}</span> – <span class="B">${c[1]}</span></span></div></div>`}
- if(tab==="j1")return `<div class="card"><h2>Jour 1 · Shamble match play</h2><p class="mu">3 points par match : aller, retour, match complet.</p>${D.j1.filter(m=>m.red!=="À définir"||m.blue!=="À définir").map(matchRow).join("")||'<p class="mu">Matchs bientôt disponibles.</p>'}</div>`;
- if(tab==="j2")return `<div class="card"><h2>Jour 2 · Simples match play</h2><p class="mu">1 point par match.</p>${D.j2.filter(m=>m.red!=="À définir"||m.blue!=="À définir").map(m=>matchRow(m)).join("")||'<p class="mu">Matchs bientôt disponibles.</p>'}</div>`;
- const col=(t,l,c)=>`<div class="card"><h2 class="${c}">${l} (${D.teams[t].length})</h2>${D.teams[t].map(p=>`<div class="row"><span>${esc(p.n)}</span><span class="mu">${esc(p.i)}</span></div>`).join("")||'<p class="mu">Équipe en cours de composition.</p>'}</div>`;
- return `<div class="cols">${col("R","EasyDriver","R")}${col("B","SOP’s","B")}</div>`}
+const sum=l=>l.reduce((s,m)=>{const p=total(m);return[s[0]+p[0],s[1]+p[1]]},[0,0]);
+const chips=m=>m.res.map((r,i)=>`<span class="chip ${r}">${m.res.length>1?["Aller","Retour","Total"][i]+" ":""}${r==="R"?"EasyDriver":r==="B"?"SOP’s":r==="H"?"Égalité":"–"}</span>`).join("");
+const mrow=m=>{const p=total(m);return `<div class="row"><div><span class="R">${esc(m.red)}</span> <span class="mu">contre</span> <span class="B">${esc(m.blue)}</span><div class="chips">${chips(m)}</div></div><div class="pts"><span class="R">${p[0]}</span> – <span class="B">${p[1]}</span></div></div>`};
+const shown=l=>l.filter(m=>m.red!=="À définir"||m.blue!=="À définir");
+function cdText(){if(!EVENT.date)return null;const d=new Date(EVENT.date)-Date.now();if(isNaN(d))return null;if(d<=0)return"live";
+ const s=Math.floor(d/1000);return[Math.floor(s/86400),Math.floor(s%86400/3600),Math.floor(s%3600/60),s%60]}
+function cdHtml(){const c=cdText();if(!c)return `<p class="mu" style="text-align:center">Date à annoncer</p>`;if(c==="live")return `<p class="serif" style="text-align:center;font-size:24px;color:var(--gold)">La compétition est en cours</p>`;
+ return `<div class="cd">${["Jours","Heures","Min","Sec"].map((l,i)=>`<div><b>${String(c[i]).padStart(2,"0")}</b><span>${l}</span></div>`).join("")}</div>`}
+const view={
+ ac(){const a=sum(D.j1),b=sum(D.j2),r=a[0]+b[0],u=a[1]+b[1];
+  return `<div class="card"><div class="hero"><div class="R"><div class="num">${r}</div><div class="t">EasyDriver</div></div><div class="vs">contre</div><div class="B"><div class="num">${u}</div><div class="t">SOP’s</div></div></div></div>
+  <div class="card"><h2 style="text-align:center">Compte à rebours</h2><div id="cd">${cdHtml()}</div>${EVENT.lieu?`<p style="text-align:center;margin:14px 0 0">📍 ${esc(EVENT.lieu)}</p>`:""}</div>
+  <div class="card"><h2>Résultats par journée</h2><div class="row"><span>Jour 1 · Shamble</span><span class="pts"><span class="R">${a[0]}</span> – <span class="B">${a[1]}</span></span></div><div class="row"><span>Jour 2 · Simples</span><span class="pts"><span class="R">${b[0]}</span> – <span class="B">${b[1]}</span></span></div></div>`},
+ mt(){const f=(t,l,p)=>`<div class="card"><h2>${t}</h2><p class="mu">${p}</p>${shown(l).map(mrow).join("")||'<p class="mu">Matchs bientôt disponibles.</p>'}</div>`;
+  return f("Jour 1 · Shamble",D.j1,"Match play par équipes de deux. Trois points par match : aller, retour, match complet.")+f("Jour 2 · Simples",D.j2,"Match play individuel. Un point par match.")},
+ eq(){const c=(t,l,k)=>`<div class="card"><h2 class="${k}">${l} · ${D.teams[t].length}</h2>${D.teams[t].map(p=>`<div class="row"><span>${esc(p.n)}</span><span class="mu">${esc(p.i)}</span></div>`).join("")||'<p class="mu">Équipe en cours de composition.</p>'}</div>`;
+  return `<div class="cols">${c("R","EasyDriver","R")}${c("B","SOP’s","B")}</div>`},
+ pg(){return `<div class="card"><h2>Jour 1${EVENT.j1?" · "+esc(EVENT.j1):""}</h2><h3>Shamble en match play</h3><ul><li>Rencontres par équipes de deux joueurs</li><li>Trois points par match</li></ul><h3>Infos pratiques</h3><ul>${EVENT.j1i.map(i=>`<li>${esc(i)}</li>`).join("")}</ul></div>
+  <div class="card"><h2>Jour 2${EVENT.j2?" · "+esc(EVENT.j2):""}</h2><h3>Simples en match play</h3><ul><li>Rencontres individuelles, composées selon les index</li><li>Un point par match</li></ul><h3>Infos pratiques</h3><ul>${EVENT.j2i.map(i=>`<li>${esc(i)}</li>`).join("")}</ul></div>
+  <div class="card"><h2>Informations pratiques</h2>${EVENT.lieu?`<p>📍 ${esc(EVENT.lieu)}</p>`:""}<ul>${EVENT.infos.map(i=>`<li>${esc(i)}</li>`).join("")}</ul></div>`},
+ rg(){return `<div class="card"><h2>Le match play</h2><p>Chaque trou est gagné par l’équipe ou le joueur qui réalise le meilleur score. En cas d’égalité, le trou est partagé. Le match se joue sur 18 trous.</p></div>
+  <div class="card"><h2>Jour 1 · Shamble</h2><p>Les deux joueurs d’une équipe frappent leur départ, l’équipe retient le meilleur coup de départ, puis chacun joue sa propre balle jusqu’au trou. Le meilleur score de l’équipe est comparé à celui de l’adversaire.</p><h3>Trois points en jeu</h3><ul><li>1 point pour les 9 premiers trous</li><li>1 point pour les 9 derniers trous</li><li>1 point pour le match complet</li></ul><p class="mu">Égalité sur un segment : ½ point pour chaque équipe.</p></div>
+  <div class="card"><h2>Jour 2 · Simples</h2><p>Chaque joueur affronte un adversaire de niveau comparable, selon l’index. Le vainqueur du match rapporte 1 point à son équipe, et ½ point chacun en cas d’égalité.</p></div>
+  <div class="card"><h2>Coups rendus</h2><p>Les coups rendus sont calculés à partir des index des joueurs.</p></div>
+  <div class="card"><h2>Victoire</h2><p>L’équipe qui totalise le plus de points sur les deux jours remporte le Trophée Pascal Dal Ferro.</p></div>`}
+};
 function render(){document.getElementById("nav").innerHTML=TABS.map(([k,l])=>`<button class="${k===tab?"on":""}" data-t="${k}">${l}</button>`).join("");
- document.querySelectorAll("nav button").forEach(b=>b.onclick=()=>{tab=b.dataset.t;render()});document.getElementById("app").innerHTML=view()}
+ document.querySelectorAll("nav button").forEach(b=>b.onclick=()=>{tab=b.dataset.t;render();scrollTo(0,0)});
+ document.getElementById("app").innerHTML=view[tab]()}
 async function tick(){if(await load())render()}
+setInterval(()=>{const e=document.getElementById("cd");if(e)e.innerHTML=cdHtml()},1000);
 render();tick();setInterval(tick,60000);
 </script></body></html>
