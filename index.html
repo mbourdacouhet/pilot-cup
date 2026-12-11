@@ -32,7 +32,7 @@ h3{margin:18px 0 6px;font-size:13px;letter-spacing:.15em;text-transform:uppercas
 .chips{display:flex;gap:5px;margin-top:4px;flex-wrap:wrap}.chip{font-size:11px;padding:1px 8px;border:1px solid var(--bd);color:var(--mu)}
 .chip.R{background:var(--red);border-color:var(--red);color:#fff}.chip.B{background:var(--blue);border-color:var(--blue);color:#fff}.chip.H{background:var(--mu);color:var(--bg)}
 .cols{display:grid;grid-template-columns:1fr 1fr;gap:16px}@media(max-width:560px){.cols{grid-template-columns:1fr}.hero .num{font-size:64px}h1{font-size:38px}}
-.lnk{color:var(--gold);font-weight:600;text-decoration:none;border-bottom:1px solid var(--gold)}ul{padding-left:20px;margin:6px 0}li{margin:4px 0}
+.map{width:100%;height:280px;border:1px solid var(--bd);border-radius:4px;display:block}.lnk{color:var(--gold);font-weight:600;text-decoration:none;border-bottom:1px solid var(--gold)}ul{padding-left:20px;margin:6px 0}li{margin:4px 0}
 #err{color:var(--red)}footer{text-align:center;padding:26px;color:var(--mu);font-size:12px;letter-spacing:.1em}
 </style></head><body>
 <header><div class="kicker">Trophée Pascal Dal Ferro</div><h1>Pilot Cup</h1><div class="sub">EasyDriver contre SOP’s</div><div class="rule-p"><i></i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 16v-2l-8-5V3.5c0-.83-.67-1.5-1.5-1.5S10 2.67 10 3.5V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5l8 2.5z"/></svg><i></i></div><svg class="trail" viewBox="0 0 800 220" preserveAspectRatio="none" aria-hidden="true"><path d="M-10 190 C200 170 420 120 810 20" fill="none" stroke="#c9a85c" stroke-width="1.2" stroke-dasharray="3 7"/></svg></header>
@@ -45,6 +45,7 @@ const J2_URL="https://docs.google.com/spreadsheets/d/e/2PACX-1vRs9X2QlW1zNMcU5FG
 const EVENT={
  date:"2027-09-28T11:30:00", // ex : "2027-06-12T08:00:00" (début du jour 1). Laissez vide si inconnue.
  lieu:"Golf d’Albi",
+ adresse:"Chemin de Las Bordes, 81000 Albi",
  flyover:"https://flyovergreen.com/fr/golfs/aerial-video/33-ugolf-albi-chateau-de-lasbordes",
  j1:"28 septembre 2027",
  j2:"29 septembre 2027",
@@ -88,6 +89,7 @@ const view={
  ac(){const a=sum(D.j1),b=sum(D.j2),r=a[0]+b[0],u=a[1]+b[1];
   return `<div class="card"><div class="hero"><div class="R"><div class="num">${r}</div><div class="t">EasyDriver</div></div><div class="vs">contre</div><div class="B"><div class="num">${u}</div><div class="t">SOP’s</div></div></div></div>
   <div class="card"><h2 style="text-align:center">Décollage dans</h2><div id="cd">${cdHtml()}</div>${EVENT.lieu?`<p style="text-align:center;margin:14px 0 0">📍 ${esc(EVENT.lieu)}</p>`:""}</div>
+  ${EVENT.adresse?`<div class="card"><h2>Le golf</h2><p style="margin:0 0 12px">${esc(EVENT.lieu)} · <span class="mu">${esc(EVENT.adresse)}</span></p><iframe title="Carte du ${esc(EVENT.lieu)}" class="map" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://www.google.com/maps?q=${encodeURIComponent(EVENT.lieu+" "+EVENT.adresse)}&output=embed"></iframe><p style="margin:12px 0 0"><a class="lnk" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(EVENT.lieu+" "+EVENT.adresse)}">Ouvrir l’itinéraire</a></p></div>`:""}
   <div class="card"><h2>Résultats par journée</h2><div class="row"><span>Jour 1 · Shamble</span><span class="pts"><span class="R">${a[0]}</span> – <span class="B">${a[1]}</span></span></div><div class="row"><span>Jour 2 · Simples</span><span class="pts"><span class="R">${b[0]}</span> – <span class="B">${b[1]}</span></span></div></div>`},
  mt(){const f=(t,l,p)=>`<div class="card"><h2>${t}</h2><p class="mu">${p}</p>${shown(l).map(mrow).join("")||'<p class="mu">Matchs bientôt disponibles.</p>'}</div>`;
   return f("Jour 1 · Shamble",D.j1,"Match play par équipes de deux. Trois points par match : aller, retour, match complet.")+f("Jour 2 · Simples",D.j2,"Match play individuel. Un point par match.")},
