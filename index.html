@@ -9,11 +9,11 @@
 *{box-sizing:border-box}html{scroll-behavior:smooth}
 body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.6 Inter,system-ui,sans-serif}
 .serif,h1,h2,.num{font-family:"Cormorant Garamond",Georgia,serif}
-header{text-align:center;padding:44px 18px 30px;background:radial-gradient(ellipse at top,var(--bg2),var(--bg))}
+header{text-align:center;padding:44px 18px 30px;background:radial-gradient(ellipse at top,var(--bg2),var(--bg));position:relative;overflow:hidden}
 .kicker{letter-spacing:.35em;text-transform:uppercase;font-size:12px;color:var(--gold)}
-h1{margin:10px 0 4px;font-size:46px;line-height:1.05;font-weight:700;letter-spacing:.02em}
-.sub{color:var(--mu);font-style:italic;font-family:"Cormorant Garamond",Georgia,serif;font-size:20px}
-.rule{width:80px;height:2px;background:var(--gold);margin:18px auto 0}
+h1{margin:10px 0 4px;font-size:52px;line-height:1.05;font-weight:700;letter-spacing:.02em}
+.sub{color:var(--mu);font-style:italic;font-family:"Cormorant Garamond",serif;font-size:20px}
+.rule-p{display:flex;align-items:center;justify-content:center;gap:12px;margin:18px auto 0;max-width:320px}.rule-p i{flex:1;height:1px;background:linear-gradient(90deg,transparent,var(--gold))}.rule-p i:last-child{transform:scaleX(-1)}.rule-p svg{width:26px;height:26px;fill:var(--gold);transform:rotate(90deg)}.trail{position:absolute;left:0;top:0;width:100%;height:100%;pointer-events:none;opacity:.35}.rule{width:80px;height:2px;background:var(--gold);margin:18px auto 0}
 nav{display:flex;justify-content:center;overflow-x:auto;background:var(--bg);border-top:1px solid var(--bd);border-bottom:1px solid var(--bd);position:sticky;top:0;z-index:5}
 nav button{padding:14px 16px;border:0;background:none;color:var(--mu);font:500 13px Inter,sans-serif;letter-spacing:.15em;text-transform:uppercase;border-bottom:2px solid transparent;cursor:pointer;white-space:nowrap}
 nav button.on{color:var(--gold);border-color:var(--gold)}
@@ -31,11 +31,11 @@ h3{margin:18px 0 6px;font-size:13px;letter-spacing:.15em;text-transform:uppercas
 .pts{font:700 24px "Cormorant Garamond",serif;white-space:nowrap}
 .chips{display:flex;gap:5px;margin-top:4px;flex-wrap:wrap}.chip{font-size:11px;padding:1px 8px;border:1px solid var(--bd);color:var(--mu)}
 .chip.R{background:var(--red);border-color:var(--red);color:#fff}.chip.B{background:var(--blue);border-color:var(--blue);color:#fff}.chip.H{background:var(--mu);color:var(--bg)}
-.cols{display:grid;grid-template-columns:1fr 1fr;gap:16px}@media(max-width:560px){.cols{grid-template-columns:1fr}.hero .num{font-size:64px}h1{font-size:36px}}
-ul{padding-left:20px;margin:6px 0}li{margin:4px 0}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:16px}@media(max-width:560px){.cols{grid-template-columns:1fr}.hero .num{font-size:64px}h1{font-size:38px}}
+.lnk{color:var(--gold);font-weight:600;text-decoration:none;border-bottom:1px solid var(--gold)}ul{padding-left:20px;margin:6px 0}li{margin:4px 0}
 #err{color:var(--red)}footer{text-align:center;padding:26px;color:var(--mu);font-size:12px;letter-spacing:.1em}
 </style></head><body>
-<header><div class="kicker">Trophée Pascal Dal Ferro</div><h1>Pilot Cup</h1><div class="sub">EasyDriver contre SOP’s</div><div class="rule"></div></header>
+<header><div class="kicker">Trophée Pascal Dal Ferro</div><h1>Pilot Cup</h1><div class="sub">EasyDriver contre SOP’s</div><div class="rule-p"><i></i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 16v-2l-8-5V3.5c0-.83-.67-1.5-1.5-1.5S10 2.67 10 3.5V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5l8 2.5z"/></svg><i></i></div><svg class="trail" viewBox="0 0 800 220" preserveAspectRatio="none" aria-hidden="true"><path d="M-10 190 C200 170 420 120 810 20" fill="none" stroke="#c9a85c" stroke-width="1.2" stroke-dasharray="3 7"/></svg></header>
 <nav id="nav"></nav><main id="app"><p class="mu">Chargement…</p></main>
 <footer id="upd"></footer>
 <script>
@@ -45,6 +45,7 @@ const J2_URL="https://docs.google.com/spreadsheets/d/e/2PACX-1vRs9X2QlW1zNMcU5FG
 const EVENT={
  date:"2027-09-28T11:30:00", // ex : "2027-06-12T08:00:00" (début du jour 1). Laissez vide si inconnue.
  lieu:"Golf d’Albi",
+ flyover:"https://flyovergreen.com/fr/golfs/aerial-video/33-ugolf-albi-chateau-de-lasbordes",
  j1:"28 septembre 2027",
  j2:"29 septembre 2027",
  j1i:["Premier départ : 11 h 30","Panier repas à récupérer au départ","Dîner à 20 h 30 (lieu à confirmer)"],
@@ -52,7 +53,7 @@ const EVENT={
  infos:["Les horaires de départ détaillés seront communiqués par l’organisation."]
 };
 // ==================
-const TABS=[["ac","Accueil"],["mt","Matchs"],["eq","Équipes"],["pg","Programme"],["rg","Règlement"]];
+const TABS=[["ac","Accueil"],["mt","Matchs"],["eq","Équipes"],["pg","Programme & règlement"],["rg","Infos pratiques"]];
 let tab="ac",D={j1:[],j2:[],teams:{R:[],B:[]}};
 const esc=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 function csv(t){const r=[];let row=[],f="",q=false;for(let i=0;i<t.length;i++){const c=t[i];
@@ -86,20 +87,22 @@ function cdHtml(){const c=cdText();if(!c)return `<p class="mu" style="text-align
 const view={
  ac(){const a=sum(D.j1),b=sum(D.j2),r=a[0]+b[0],u=a[1]+b[1];
   return `<div class="card"><div class="hero"><div class="R"><div class="num">${r}</div><div class="t">EasyDriver</div></div><div class="vs">contre</div><div class="B"><div class="num">${u}</div><div class="t">SOP’s</div></div></div></div>
-  <div class="card"><h2 style="text-align:center">Compte à rebours</h2><div id="cd">${cdHtml()}</div>${EVENT.lieu?`<p style="text-align:center;margin:14px 0 0">📍 ${esc(EVENT.lieu)}</p>`:""}</div>
+  <div class="card"><h2 style="text-align:center">Décollage dans</h2><div id="cd">${cdHtml()}</div>${EVENT.lieu?`<p style="text-align:center;margin:14px 0 0">📍 ${esc(EVENT.lieu)}</p>`:""}</div>
   <div class="card"><h2>Résultats par journée</h2><div class="row"><span>Jour 1 · Shamble</span><span class="pts"><span class="R">${a[0]}</span> – <span class="B">${a[1]}</span></span></div><div class="row"><span>Jour 2 · Simples</span><span class="pts"><span class="R">${b[0]}</span> – <span class="B">${b[1]}</span></span></div></div>`},
  mt(){const f=(t,l,p)=>`<div class="card"><h2>${t}</h2><p class="mu">${p}</p>${shown(l).map(mrow).join("")||'<p class="mu">Matchs bientôt disponibles.</p>'}</div>`;
   return f("Jour 1 · Shamble",D.j1,"Match play par équipes de deux. Trois points par match : aller, retour, match complet.")+f("Jour 2 · Simples",D.j2,"Match play individuel. Un point par match.")},
  eq(){const c=(t,l,k)=>`<div class="card"><h2 class="${k}">${l} · ${D.teams[t].length}</h2>${D.teams[t].map(p=>`<div class="row"><span>${esc(p.n)}</span><span class="mu">${esc(p.i)}</span></div>`).join("")||'<p class="mu">Équipe en cours de composition.</p>'}</div>`;
   return `<div class="cols">${c("R","EasyDriver","R")}${c("B","SOP’s","B")}</div>`},
- pg(){return `<div class="card"><h2>Jour 1${EVENT.j1?" · "+esc(EVENT.j1):""}</h2><h3>Shamble en match play</h3><ul><li>Rencontres par équipes de deux joueurs</li><li>Trois points par match</li></ul><h3>Infos pratiques</h3><ul>${EVENT.j1i.map(i=>`<li>${esc(i)}</li>`).join("")}</ul></div>
-  <div class="card"><h2>Jour 2${EVENT.j2?" · "+esc(EVENT.j2):""}</h2><h3>Simples en match play</h3><ul><li>Rencontres individuelles, composées selon les index</li><li>Un point par match</li></ul><h3>Infos pratiques</h3><ul>${EVENT.j2i.map(i=>`<li>${esc(i)}</li>`).join("")}</ul></div>
-  <div class="card"><h2>Informations pratiques</h2>${EVENT.lieu?`<p>📍 ${esc(EVENT.lieu)}</p>`:""}<ul>${EVENT.infos.map(i=>`<li>${esc(i)}</li>`).join("")}</ul></div>`},
- rg(){return `<div class="card"><h2>Le match play</h2><p>Chaque trou est gagné par l’équipe ou le joueur qui réalise le meilleur score. En cas d’égalité, le trou est partagé. Le match se joue sur 18 trous.</p></div>
+ pg(){return `<div class="card"><h2>Jour 1${EVENT.j1?" · "+esc(EVENT.j1):""}</h2><h3>Shamble en match play</h3><ul><li>Rencontres par équipes de deux joueurs</li><li>Trois points par match</li></ul></div>
+  <div class="card"><h2>Jour 2${EVENT.j2?" · "+esc(EVENT.j2):""}</h2><h3>Simples en match play</h3><ul><li>Rencontres individuelles, composées selon les index</li><li>Un point par match</li></ul></div>
+  <div class="card"><h2>Le match play</h2><p>Chaque trou est gagné par l’équipe ou le joueur qui réalise le meilleur score. En cas d’égalité, le trou est partagé. Le match se joue sur 18 trous.</p></div>
   <div class="card"><h2>Jour 1 · Shamble</h2><p>Les deux joueurs d’une équipe frappent leur départ, l’équipe retient le meilleur coup de départ, puis chacun joue sa propre balle jusqu’au trou. Le meilleur score de l’équipe est comparé à celui de l’adversaire.</p><h3>Trois points en jeu</h3><ul><li>1 point pour les 9 premiers trous</li><li>1 point pour les 9 derniers trous</li><li>1 point pour le match complet</li></ul><p class="mu">Égalité sur un segment : ½ point pour chaque équipe.</p></div>
   <div class="card"><h2>Jour 2 · Simples</h2><p>Chaque joueur affronte un adversaire de niveau comparable, selon l’index. Le vainqueur du match rapporte 1 point à son équipe, et ½ point chacun en cas d’égalité.</p></div>
   <div class="card"><h2>Coups rendus</h2><p>Les coups rendus sont calculés à partir des index des joueurs.</p></div>
-  <div class="card"><h2>Victoire</h2><p>L’équipe qui totalise le plus de points sur les deux jours remporte le Trophée Pascal Dal Ferro.</p></div>`}
+  <div class="card"><h2>Victoire</h2><p>L’équipe qui totalise le plus de points sur les deux jours remporte le Trophée Pascal Dal Ferro.</p></div>`},
+ rg(){return `<div class="card"><h2>Jour 1${EVENT.j1?" · "+esc(EVENT.j1):""}</h2><ul>${EVENT.j1i.map(i=>`<li>${esc(i)}</li>`).join("")}</ul></div>
+  <div class="card"><h2>Jour 2${EVENT.j2?" · "+esc(EVENT.j2):""}</h2><ul>${EVENT.j2i.map(i=>`<li>${esc(i)}</li>`).join("")}</ul></div>
+  <div class="card"><h2>Lieu</h2><p>${EVENT.lieu?"📍 "+esc(EVENT.lieu):"À confirmer"}</p>${EVENT.flyover?`<p><a class="lnk" href="${EVENT.flyover}" target="_blank" rel="noopener">✈ Survoler le parcours trou par trou (FlyOverGreen)</a></p>`:""}<ul>${EVENT.infos.map(i=>`<li>${esc(i)}</li>`).join("")}</ul></div>`}
 };
 function render(){document.getElementById("nav").innerHTML=TABS.map(([k,l])=>`<button class="${k===tab?"on":""}" data-t="${k}">${l}</button>`).join("");
  document.querySelectorAll("nav button").forEach(b=>b.onclick=()=>{tab=b.dataset.t;render();scrollTo(0,0)});
